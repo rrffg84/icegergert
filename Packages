@@ -1,14 +1,14 @@
 Package: icegergert
 Architecture: all
-Version: 1.0.3
+Version: 1.0.4
 Maintainer: rrffg84 <user@example.com>
 Depends: maxima, bash, sed, grep, coreutils
 Recommends: gcc
-Filename: ./icegergert_1.0.3_all.deb
-Size: 1908
-MD5sum: 020f2a9940371f234ad2ac2d6d51885e
-SHA1: 17635bad6406795f69d2afb69695f5d2d7a6231e
-SHA256: 1dd9f84174958798bfa899ab4d10083e9b8ab71b96234a872791807500b37831
-SHA512: 387b30bacf2d04965c8e211b21904f362de631d0d66b005137ee42df5c1edee16c8f32021aec16c999d1e254a742ad9a654d52681770228f01ba15ffb5dc5e96
+Filename: ./icegergert_1.0.4_all.deb
+Size: 1840
+MD5sum: f096763052319e176571f759e839c6ad
+SHA1: 1d5e6f7b39f552bea52b022e2310c3b461c83998
+SHA256: 42b67793c05b2d1f0208233d848df000d9937b5222299175cafc7ed674dd2ce2
+SHA512: 4f6545db13f0197dd98c6a59de115f5a305bb0812efddd38ea4903a355dcdf5c9e2a6ab3939c83854c01ea9bf3adf671e13b06767cfd5655b6cfc589937a56e5
 Description: CLI tool for symbolic integration and antiderivatives
 
