@@ -6,7 +6,7 @@ limits=""
 
 while [[ "$1" == -* ]]; do
   case "$1" in
-    -v|--version) echo "icegergert (griffin) v1.2.1"; exit 0 ;;
+    -v|--version) echo "icegergert (griffin) v1.2.2"; exit 0 ;;
     -d|--diff) mode="diff"; shift ;;
     -i|--definite|-def) mode="def"; shift ;;
     -l|--limits)
