@@ -6,7 +6,7 @@ limits=""
 
 while [[ "$1" == -* ]]; do
   case "$1" in
-    -v|--version) echo "icegergert (griffin) v1.2.2"; exit 0 ;;
+    -v|--version) echo "icegergert (griffin) v1.2.3"; exit 0 ;;
     -d|--diff) mode="diff"; shift ;;
     -i|--definite|-def) mode="def"; shift ;;
     -l|--limits)
@@ -20,7 +20,8 @@ while [[ "$1" == -* ]]; do
       echo "  -l, --limits 'a, b'  задать пределы интегрирования или точки для производной"
       echo "  -v, --version        версия пакета"
       exit 0 ;;
-    *) echo "Неизвестный флаг: $1 (используйте -h для справки)"; exit 1 ;;
+    --) shift; break ;;
+    *) break ;;
   esac
 done
 
