@@ -2,16 +2,23 @@
 if [ -f "/usr/local/lib/fix_madv.so" ]; then export LD_PRELOAD="/usr/local/lib/fix_madv.so"; fi
 
 mode="int"
+limits=""
 
 while [[ "$1" == -* ]]; do
   case "$1" in
-    -v|--version) echo "icegergert (griffin) v1.1.0"; exit 0 ;;
+    -v|--version) echo "icegergert (griffin) v1.2.0"; exit 0 ;;
     -d|--diff) mode="diff"; shift ;;
+    -i|--definite|-def) mode="def"; shift ;;
+    -l|--limits)
+      if [ -z "$2" ]; then echo "Ошибка: укажите пределы после -l (например: -l '0, 3')"; exit 1; fi
+      limits="$2"; shift 2 ;;
     -h|--help)
-      echo "Использование: griffin [опция] <выражение> (или icegergert)"
+      echo "Использование: griffin [опции] <функция> (или icegergert)"
       echo "Опции:"
-      echo "  -d, --diff     найти производную (пример: griffin -d 'x^3' или 'x^4, 2')"
-      echo "  -v, --version  показать версию"
+      echo "  -i, --definite       определённый интеграл (требует флаг -l 'a, b')"
+      echo "  -d, --diff           производная (с флагом -l 'x1, x2' считает f'(x2) - f'(x1))"
+      echo "  -l, --limits 'a, b'  задать пределы интегрирования или точки для производной"
+      echo "  -v, --version        версия пакета"
       exit 0 ;;
     *) echo "Неизвестный флаг: $1 (используйте -h для справки)"; exit 1 ;;
   esac
@@ -19,12 +26,12 @@ done
 
 if [ -z "$1" ]; then "$0" -h; exit 1; fi
 
-raw_input="$*"
-func_part=$(echo "$raw_input" | cut -d',' -f1)
-arg2=$(echo "$raw_input" | cut -d',' -f2 -s | sed -E 's/\bpi\b/%pi/g; s/\be\b/%e/g; s/-inf/minf/g')
-arg3=$(echo "$raw_input" | cut -d',' -f3 -s | sed -E 's/\bpi\b/%pi/g; s/\be\b/%e/g; s/-inf/minf/g')
+if [ "$mode" = "def" ] && [ -z "$limits" ]; then
+    echo "Ошибка: определённый интеграл (-i) не работает без флага пределов -l 'a, b'"
+    exit 1
+fi
 
-expr=$(echo "$func_part" | sed -E 's/[[:space:]]*dx$//; s/\barctg\b/atan/g; s/\barcctg\b/acot/g; s/\barcsin\b/asin/g; s/\barccos\b/acos/g; s/\btg\b/tan/g; s/\bctg\b/cot/g; s/\bln\b/log/g; s/(sin|cos|tan|cot|asin|acos|atan|acot|log)[[:space:]]+([a-zA-Z0-9_]+)/\1(\2)/g; s/(sin|cos|tan|cot|asin|acos|atan|acot|log)\^([0-9]+)\(([^)]+)\)/\1(\3)^\2/g; s/([0-9])([a-zA-Z(])/\1*\2/g; s/(\))([0-9a-zA-Z(])/\1*\2/g; s/\b([xyzt])[[:space:]]+(sin|cos|tan|cot|asin|acos|atan|acot|log|e\^)/\1*\2/g; s/\be\b/%e/g; s/\bpi\b/%pi/g')
+expr=$(echo "$*" | sed -E 's/[[:space:]]*dx$//; s/\barctg\b/atan/g; s/\barcctg\b/acot/g; s/\barcsin\b/asin/g; s/\barccos\b/acos/g; s/\btg\b/tan/g; s/\bctg\b/cot/g; s/\bln\b/log/g; s/(sin|cos|tan|cot|asin|acos|atan|acot|log)[[:space:]]+([a-zA-Z0-9_]+)/\1(\2)/g; s/(sin|cos|tan|cot|asin|acos|atan|acot|log)\^([0-9]+)\(([^)]+)\)/\1(\3)^\2/g; s/([0-9])([a-zA-Z(])/\1*\2/g; s/(\))([0-9a-zA-Z(])/\1*\2/g; s/\b([xyzt])[[:space:]]+(sin|cos|tan|cot|asin|acos|atan|acot|log|e\^)/\1*\2/g; s/\be\b/%e/g; s/\bpi\b/%pi/g')
 
 var="x"
 if ! echo "$expr" | grep -qw "x"; then
@@ -33,15 +40,26 @@ if ! echo "$expr" | grep -qw "x"; then
     done
 fi
 
-if [ "$mode" = "diff" ]; then
-    order=${arg2:-1}
-    core_cmd="diff($expr, $var, $order)"
-else
-    if [ -n "$arg2" ] && [ -n "$arg3" ]; then
-        core_cmd="integrate($expr, $var, $arg2, $arg3)"
-    else
-        core_cmd="integrate($expr, $var)"
+if [ -n "$limits" ]; then
+    lim_clean=$(echo "$limits" | sed -E 's/\bpi\b/%pi/g; s/\be\b/%e/g; s/-inf/minf/g')
+    a=$(echo "$lim_clean" | cut -d',' -f1 | tr -d ' ')
+    b=$(echo "$lim_clean" | cut -d',' -f2 -s | tr -d ' ')
+    if [ -z "$a" ] || [ -z "$b" ]; then
+        echo "Ошибка: укажите оба предела через запятую (например: -l '0, 5')"
+        exit 1
     fi
+fi
+
+if [ "$mode" = "def" ]; then
+    core_cmd="integrate($expr, $var, $a, $b)"
+elif [ "$mode" = "diff" ]; then
+    if [ -n "$limits" ]; then
+        core_cmd="at(diff($expr, $var), $var=$b) - at(diff($expr, $var), $var=$a)"
+    else
+        core_cmd="diff($expr, $var)"
+    fi
+else
+    core_cmd="integrate($expr, $var)"
 fi
 
 maxima --very-quiet -r "display2d:false\$ assume(not equal(y,-1))\$ print(ratsimp(trigsimp($core_cmd)))\$ quit()\$" 2>/dev/null | grep -vE "Loading|display2d|assume|print\(|quit\(\)|SIMPLE-WARNING|Details:|maxima-index" | tr -d " \n" | sed -E 's/\(%i[0-9]+\)//g; s/%e/e/g; s/%pi/pi/g; s/%i/i/g; s/\blog\b/ln/g; s/\btan\b/tg/g; s/\bcot\b/ctg/g; s/\basin\b/arcsin/g; s/\bacos\b/arccos/g; s/\batan\b/arctg/g; s/\bacot\b/arcctg/g'
