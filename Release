@@ -1,23 +1,23 @@
 Architectures: all
 Codename: main
 Components: main
-Date: Sun, 29 Nov 2026 12:56:32 +0000
+Date: Sun, 29 Nov 2026 13:13:02 +0000
 Label: icegergert
 Origin: rrffg84
 Suite: stable
 MD5Sum:
- 5507fa56619f384df998f0d0eb762233              600 Packages
- 0fa917b2691a26d0cdfbeecf5d20e2a0              447 Packages.gz
- 9076c1e209673e0dfe5cfb09292fd0b6              137 Release
+ e0dfc531e3f5a389db77e53524006326              600 Packages
+ 5a9e486248f87a240d874b18e99818ba              448 Packages.gz
+ 240552133a986e6b6187966133503a6e              137 Release
 SHA1:
- 687b295097cf87c2fcdf30304641e5d398fb815d              600 Packages
- 583cdd77fcd5d0b7c2982442eb8d702ab8a056ec              447 Packages.gz
- 3e81ed145a382c34db2b4ef12ce09e02ed881fe8              137 Release
+ 3ce8177772c355a34ee0a0190b3026ed9d4c23c5              600 Packages
+ 30df76c2e09d07bc32bf6dfdc4bb45061d847c1c              448 Packages.gz
+ 787fd2565a4b88e8791f4b09be6529dc956a019c              137 Release
 SHA256:
- ab9a46d03d41325fad5c1a4f69d3ad99da4c86f8e42f1804c839a40df03d3802              600 Packages
- 7836f20116079cbc7f2c69cf64813e2815a2b7f35487d6a817ae344a0ab4acfb              447 Packages.gz
- 9eb60a194b83b8e97023be22b256d51ad67a1e6fa29d5b0bff88123429554004              137 Release
+ 12dba87ffc7c879bcb2a75e4f4164c794969598a54c7ee368961f53f378fb35d              600 Packages
+ dcc32804e3d85bc96bc1a2424d9e076dc171fecc56c1a3c59a607ec770b0979f              448 Packages.gz
+ e9e01595c29c539467be243774a2e996d4687aeaf5011acc3c86e2fce7c36613              137 Release
 SHA512:
- c39fbf06c0b357e504400929a3068aed0b8c124cfbaa8d7e7c1278fef5add1d59594b729193ecc4ec0586b30c8139263efe41f0ae5135cd93e01e16181f3d2e6              600 Packages
- f882bceaffa1642a567e753d4ff11519f30beb2ca2f5a6308dfea66a41e4619d88d2da91e963bb9f8f58fd5064c5f4b3db9047c39dc476cde823e3e7e2481c51              447 Packages.gz
- 2fee70ed5583a45fc25b3639ec79f2fa2b514e52450b5f5d6cb5a788a95713fbaf04bf9bdfdb2ab4664bad5f7bc14a2a63443e9247cd5496b751a382994af9ee              137 Release
+ 6fd952a22cb703cf9f6b0f4ff0349813fc89a7692f939f9997b7c3080d35ece62afd75899b8943503770ce4cf1c255e3c234b5b946c8def9b6d5a466b8b9ca02              600 Packages
+ fe3c1d7b648acdd2612dda2ddccc1308b4911ae5399177c1e52fc8aefdef3c386f1cf4bda644e568bc2eece339a71b95daae6774236fe49db4126f76ed3f68b3              448 Packages.gz
+ bbb8177d3b3520868a650a341e20737e049c5a10e0d52b5a5ab30149382499eb8e6287c6c35d11c5bc184d5df9706c315c8100d3babab147729fab0892cc7fca              137 Release
