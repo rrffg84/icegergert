@@ -1,14 +1,14 @@
 Package: icegergert
 Architecture: all
-Version: 1.2.0
+Version: 1.2.1
 Maintainer: rrffg84 <user@example.com>
 Depends: maxima, bash, sed, grep, coreutils
 Recommends: gcc
-Filename: ./icegergert_1.2.0_all.deb
-Size: 2924
-MD5sum: 325d3d3209f01afd0fde0f75c0184f8b
-SHA1: 3bbe910bed0ec63417af0b1884d14f5e6fb86f5a
-SHA256: 4a8cf8bd984985cc1511d9d1619535e7f74265ecdbd08912e1112776a86abf1f
-SHA512: cb2697f5fe42ddf0697e7d554b6abf6630dec2ce56ed44a48f5f1c8f57e75648e52d737c8d0cdbff4b8a65f6ff7fee4583b4c5c2532e661c346338f36a976b23
+Filename: ./icegergert_1.2.1_all.deb
+Size: 2936
+MD5sum: 2287d78057bea97c016aebb4660854e4
+SHA1: 4ecb450f2c2d66820300294106bfff69a182b58c
+SHA256: 5a5da89d9e94a1ed836ca65c9d912a1d43a9ad249105b516134f81cc53537ed1
+SHA512: c8451e91c8e20712d2fc282a709443771ca28ec1c64bb819b2f93f6cb0aacbbab9d9f0d9372e75207a70ce7a7bd1431d0e2a736c38da057361c239712ad11251
 Description: CLI tool for definite/indefinite integrals and derivatives (icegergert / griffin)
 
